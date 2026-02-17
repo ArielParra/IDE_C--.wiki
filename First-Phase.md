@@ -1,5 +1,3 @@
-# 📌 Fase 1
-
 ## 🎯 Objetivo
 
 Diseñar e implementar un **Entorno de Desarrollo Integrado (IDE)** que funcione como interfaz gráfica para interactuar con las distintas fases de un compilador de un lenguaje de alto nivel.
