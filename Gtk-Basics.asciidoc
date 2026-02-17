@@ -5,6 +5,8 @@
 GTK is a free and open-source toolkit for creating graphical user interfaces.  
 In Rust, it is used through the `gtk-rs` bindings.
 
+Additional to this you can checkout the official gtk-rs doc https://gtk-rs.org/gtk4-rs/stable/latest/book/
+
 ---
 
 ## Dependency in Cargo.toml
