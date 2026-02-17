@@ -1,5 +1,8 @@
 # Basics of Rust
 
+Rust is a modern systems programming language focused on safety, performance, and concurrency.  
+It will be used to develop both the C-- compiler and the core logic of the IDE.
+
 Additional to this you can check out the official doc of rust 
 https://doc.rust-lang.org/std/
 
