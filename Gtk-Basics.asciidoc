@@ -7,6 +7,7 @@ In Rust, it is used through the `gtk-rs` bindings.
 
 Additional to this you can checkout the official gtk-rs doc https://gtk-rs.org/gtk4-rs/stable/latest/book/
 
+https://docs.gtk.org/gtk4/visual_index.html
 ---
 
 ## Dependency in Cargo.toml
