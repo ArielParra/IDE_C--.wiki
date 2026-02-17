@@ -17,9 +17,6 @@ https://docs.gtk.org/gtk4/visual_index.html
 [dependencies]
 gtk = { package = "gtk4", version = "0.7" }
 ```
----
-
-```
 
 # Windows
 
