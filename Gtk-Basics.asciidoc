@@ -1,0 +1,78 @@
+---
+
+# Basics of GTK (gtk-rs)
+
+GTK is a free and open-source toolkit for creating graphical user interfaces.  
+In Rust, it is used through the `gtk-rs` bindings.
+
+---
+
+## Dependency in Cargo.toml
+
+```toml
+[dependencies]
+gtk = { package = "gtk4", version = "0.7" }
+```
+
+---
+
+## Basic Window
+
+```rust
+use gtk::prelude::*;
+use gtk::{Application, ApplicationWindow};
+
+fn main() {
+    let app = Application::builder()
+        .application_id("com.ide_cminusminus.app")
+        .build();
+
+    app.connect_activate(|app| {
+        let window = ApplicationWindow::builder()
+            .application(app)
+            .title("IDE C--")
+            .default_width(800)
+            .default_height(600)
+            .build();
+
+        window.show();
+    });
+
+    app.run();
+}
+```
+
+---
+
+## Basic Button
+
+```rust
+use gtk::prelude::*;
+use gtk::{Application, ApplicationWindow, Button};
+
+fn main() {
+    let app = Application::builder()
+        .application_id("com.ide_cminusminus.app")
+        .build();
+
+    app.connect_activate(|app| {
+        let window = ApplicationWindow::builder()
+            .application(app)
+            .title("IDE C--")
+            .default_width(800)
+            .default_height(600)
+            .build();
+
+        let button = Button::with_label("Compile");
+
+        button.connect_clicked(|_| {
+            println!("Compiling...");
+        });
+
+        window.set_child(Some(&button));
+        window.show();
+    });
+
+    app.run();
+}
+```
