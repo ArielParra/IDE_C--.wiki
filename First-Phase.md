@@ -1,4 +1,4 @@
-## 🎯 Objetivo
+## Objetivo
 
 Diseñar e implementar un **Entorno de Desarrollo Integrado (IDE)** que funcione como interfaz gráfica para interactuar con las distintas fases de un compilador de un lenguaje de alto nivel.
 
@@ -6,11 +6,11 @@ El IDE debe ser **independiente del compilador**, funcionando únicamente como h
 
 ---
 
-## 🗂 Gestión de Archivos
+## Gestión de Archivos
 
 El IDE debe incluir un menú principal con:
 
-- 📁 Archivo  
+- Archivo  
   - Nuevo  
   - Abrir  
   - Cerrar  
@@ -25,15 +25,15 @@ El editor debe permitir:
 
 ---
 
-## ⚙️ Proceso de Compilación
+## Proceso de Compilación
 
 El IDE debe incluir un menú **Compilar** con acceso a:
 
-- 🔎 Análisis Léxico  
-- 🌳 Análisis Sintáctico  
-- 🧠 Análisis Semántico  
-- 🧾 Generación de Código Intermedio  
-- ▶️ Ejecución  
+- Análisis Léxico  
+- Análisis Sintáctico  
+- Análisis Semántico  
+- Generación de Código Intermedio  
+- Ejecución  
 
 Además:
 - Deben existir botones de acceso rápido para cada fase.
@@ -42,42 +42,42 @@ Además:
 
 ---
 
-## 🖥 Componentes Obligatorios de la Interfaz
+## Componentes Obligatorios de la Interfaz
 
 El IDE debe mostrar claramente:
 
-### 1️⃣ Editor de texto
+### 1. Editor de texto
 - Edición de código fuente  
 - Numeración de líneas permanente  
 - Visualización de columna actual del cursor  
 
-### 2️⃣ Resultado del Análisis Léxico
+### 2. Resultado del Análisis Léxico
 - Lista de tokens generados  
 
-### 3️⃣ Resultado del Análisis Sintáctico
+### 3. Resultado del Análisis Sintáctico
 - Árbol sintáctico o salida estructurada  
 
-### 4️⃣ Resultado del Análisis Semántico
+### 4. Resultado del Análisis Semántico
 - Validaciones  
 - Verificación de tipos  
 
-### 5️⃣ Código Intermedio
+### 5. Código Intermedio
 - Representación generada (ej. código de tres direcciones)  
 
-### 6️⃣ Tabla de Símbolos
+### 6. Tabla de Símbolos
 
-### 7️⃣ Lista de Errores
+### 7. Lista de Errores
 - Léxicos  
 - Sintácticos  
 - Semánticos  
 - Con número de línea y descripción clara  
 
-### 8️⃣ Resultado de Ejecución
+### 8. Resultado de Ejecución
 - Salida del programa compilado  
 
 ---
 
-## 🏗 Arquitectura Obligatoria
+## Arquitectura Obligatoria
 
 - El IDE y el compilador deben ser módulos separados.
 - El IDE solo invoca al compilador.
@@ -86,7 +86,7 @@ El IDE debe mostrar claramente:
 
 ---
 
-## 🎨 Consideraciones de Diseño
+## Consideraciones de Diseño
 
 El IDE debe:
 
@@ -97,7 +97,7 @@ El IDE debe:
 
 ---
 
-## 📊 Criterios de Evaluación
+## Criterios de Evaluación
 
 - Debe cumplirse el 100% de los requerimientos.
 - Cada día de retraso implica una penalización del 10%.
