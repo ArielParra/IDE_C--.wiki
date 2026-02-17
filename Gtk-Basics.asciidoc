@@ -15,66 +15,305 @@ Additional to this you can checkout the official gtk-rs doc https://gtk-rs.org/g
 [dependencies]
 gtk = { package = "gtk4", version = "0.7" }
 ```
+---
+
+```
+
+# Windows
+
+## ApplicationWindow
+
+Ventana principal asociada a una Application.
+
+```rust
+let window = ApplicationWindow::builder()
+    .application(&app)
+    .title("Mi App")
+    .default_width(800)
+    .default_height(600)
+    .build();
+
+window.present();
+```
+
+Métodos importantes:
+
+* set_child(Some(&widget))
+* present()
+* set_title()
 
 ---
 
-## Basic Window
+# Contenedores (Layout)
+
+## Box
+
+Organiza widgets en vertical u horizontal.
 
 ```rust
-use gtk::prelude::*;
-use gtk::{Application, ApplicationWindow};
+use gtk::{Box, Orientation};
 
-fn main() {
-    let app = Application::builder()
-        .application_id("com.ide_cminusminus.app")
-        .build();
+let container = Box::new(Orientation::Vertical, 10);
+container.append(&widget);
+```
 
-    app.connect_activate(|app| {
-        let window = ApplicationWindow::builder()
-            .application(app)
-            .title("IDE C--")
-            .default_width(800)
-            .default_height(600)
-            .build();
+Parámetros:
 
-        window.show();
-    });
+* Orientation::Vertical o Orientation::Horizontal
+* spacing
 
-    app.run();
-}
+Métodos:
+
+* append()
+* set_spacing()
+
+---
+
+## Grid
+
+Sistema de filas y columnas.
+
+```rust
+use gtk::Grid;
+
+let grid = Grid::new();
+grid.attach(&button, 0, 0, 1, 1);
+```
+
+Parámetros de attach:
+
+* columna
+* fila
+* ancho
+* alto
+
+---
+
+## Stack
+
+Permite cambiar vistas dinámicamente.
+
+```rust
+use gtk::Stack;
+
+let stack = Stack::new();
+stack.add_named(&page1, Some("page1"));
+stack.set_visible_child_name("page1");
+```
+
+Usos comunes:
+
+* Interfaces tipo SPA
+* Paneles dinámicos
+* Navegación interna
+
+---
+
+# Botones y Acciones
+
+## Button
+
+```rust
+use gtk::Button;
+
+let button = Button::with_label("Click");
+
+button.connect_clicked(|_| {
+    println!("Presionado");
+});
 ```
 
 ---
 
-## Basic Button
+## ToggleButton
+
+Botón con estado activo/inactivo.
 
 ```rust
-use gtk::prelude::*;
-use gtk::{Application, ApplicationWindow, Button};
+use gtk::ToggleButton;
 
-fn main() {
-    let app = Application::builder()
-        .application_id("com.ide_cminusminus.app")
-        .build();
+let toggle = ToggleButton::with_label("Activar");
+let estado = toggle.is_active();
+```
 
-    app.connect_activate(|app| {
-        let window = ApplicationWindow::builder()
-            .application(app)
-            .title("IDE C--")
-            .default_width(800)
-            .default_height(600)
-            .build();
+---
 
-        let button = Button::with_label("Compile");
+## CheckButton
 
-        button.connect_clicked(|_| {
-            println!("Compiling...");
-        });
+```rust
+use gtk::CheckButton;
 
-        window.set_child(Some(&button));
-        window.show();
-    });
+let check = CheckButton::with_label("Aceptar");
+```
 
-    app.run();
-}
+---
+
+# Entrada de Datos
+
+## Entry
+
+Campo de texto simple.
+
+```rust
+use gtk::Entry;
+
+let entry = Entry::new();
+let texto = entry.text();
+```
+
+Evento de cambio:
+
+```rust
+entry.connect_changed(|e| {
+    println!("{}", e.text());
+});
+```
+
+---
+
+## TextView
+
+Texto multilínea.
+
+```rust
+use gtk::TextView;
+
+let text_view = TextView::new();
+let buffer = text_view.buffer();
+```
+
+---
+
+## SpinButton
+
+Entrada numérica.
+
+```rust
+use gtk::SpinButton;
+
+let spin = SpinButton::with_range(0.0, 100.0, 1.0);
+let valor = spin.value();
+```
+
+---
+
+# Listas y Modelos
+
+GTK4 usa el sistema moderno basado en modelos.
+
+## ListView con StringList
+
+```rust
+use gtk::{ListView, SingleSelection, StringList, SignalListItemFactory};
+
+let model = StringList::new(&["Uno", "Dos", "Tres"]);
+let selection = SingleSelection::new(Some(model));
+
+let factory = SignalListItemFactory::new();
+
+factory.connect_setup(|_, item| {
+    let label = gtk::Label::new(None);
+    item.set_child(Some(&label));
+});
+
+factory.connect_bind(|_, item| {
+    let label = item.child().unwrap()
+        .downcast::<gtk::Label>()
+        .unwrap();
+
+    let string_obj = item.item().unwrap()
+        .downcast::<gtk::StringObject>()
+        .unwrap();
+
+    label.set_text(&string_obj.string());
+});
+
+let list = ListView::new(Some(selection), Some(factory));
+```
+
+---
+
+# Navegación
+
+## Notebook
+
+Aunque existe en GTK4, se recomienda usar Stack.
+
+```rust
+use gtk::Notebook;
+
+let notebook = Notebook::new();
+notebook.append_page(&child, Some(&gtk::Label::new(Some("Tab"))));
+```
+
+---
+
+## HeaderBar
+
+Barra superior moderna.
+
+```rust
+use gtk::HeaderBar;
+
+let header = HeaderBar::new();
+window.set_titlebar(Some(&header));
+```
+
+---
+
+# Visualización
+
+## Image
+
+```rust
+use gtk::Image;
+
+let image = Image::from_file("logo.png");
+```
+
+---
+
+## Picture (Recomendado en GTK4)
+
+```rust
+use gtk::Picture;
+
+let picture = Picture::for_filename("image.png");
+```
+
+---
+
+# Diálogos
+
+## FileDialog (GTK4)
+
+```rust
+use gtk::FileDialog;
+
+let dialog = FileDialog::new();
+
+dialog.open(Some(&window), None::<&gio::Cancellable>, |result| {
+    if let Ok(file) = result {
+        println!("{:?}", file.path());
+    }
+});
+```
+
+---
+
+## AlertDialog (Reemplazo moderno de MessageDialog)
+
+```rust
+use gtk::AlertDialog;
+
+let dialog = AlertDialog::builder()
+    .modal(true)
+    .message("Mensaje importante")
+    .build();
+
+dialog.show(Some(&window));
+```
+
+---
+
 ```
