@@ -6,8 +6,7 @@ El IDE debe ser **independiente del compilador**, funcionando únicamente como h
 
 ---
 
-![Ref-image](/ref.png)
-
+![Ref-image](./ref.png)
 ## Gestión de Archivos
 
 El IDE debe incluir un menú principal con:
