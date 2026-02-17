@@ -313,7 +313,4 @@ let dialog = AlertDialog::builder()
 
 dialog.show(Some(&window));
 ```
-
 ---
-
-```
