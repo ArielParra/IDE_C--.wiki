@@ -6,6 +6,9 @@ El IDE debe ser **independiente del compilador**, funcionando únicamente como h
 
 ---
 
+> [!NOTE]
+> Imagen de referencia, como deberia de quedar
+
 ![Ref-image](./ref.png)
 ## Gestión de Archivos
 
